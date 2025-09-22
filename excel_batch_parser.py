@@ -234,8 +234,8 @@ def main():
     parser.add_argument("--concurrency", type=int, default=5)
     args = parser.parse_args()
 
-    # Ignore any API key from env or args, always use hardcoded
-    excel_parser = ExcelBatchResumeParser(model_type=args.model, api_key=OPENAI_API_KEY, link_column=args.link_column)
+    # Use provided api key via env (handled inside class) or future arg
+    excel_parser = ExcelBatchResumeParser(model_type=args.model, api_key=None, link_column=args.link_column)
     excel_parser.process_links_in_batches(args.excel_path, batch_size=args.batch_size, pause_seconds=args.pause_seconds, concurrency=args.concurrency)
 
     summary = excel_parser.generate_summary_report()
