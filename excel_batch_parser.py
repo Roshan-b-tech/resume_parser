@@ -36,6 +36,7 @@ class ExcelBatchResumeParser:
         self.processed_links: Set[str] = set()
         self.results: List[Dict] = []
         self.failed_links: List[str] = []
+        self.excel_data: List[Dict] = []  # Store Excel data for later use
         # Optional LlamaParse fallback if key present
         self.llama_parser = None
         if ENV_LLAMA_CLOUD_API_KEY:
@@ -66,6 +67,10 @@ class ExcelBatchResumeParser:
         df = pd.read_excel(excel_path)
         if self.link_column not in df.columns:
             raise ValueError(f"Column '{self.link_column}' not found in Excel.")
+        
+        # Store Excel data for later use
+        self.excel_data = df.to_dict('records')
+        
         links = df[self.link_column].dropna().astype(str).tolist()
         seen = set()
         ordered_unique = []
