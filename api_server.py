@@ -62,6 +62,15 @@ async def parse_excel(
 			for fut in as_completed(futures):
 				res = fut.result()
 				if res:
+					# Find the corresponding Excel row data for this link
+					excel_row_data = None
+					for row in excel_parser.excel_data:
+						if str(row.get(link_column, '')) == res['link']:
+							excel_row_data = row
+							break
+					
+					# Add Excel row data to the result
+					res['excel_row_data'] = excel_row_data
 					results.append(res)
 
 		excel_parser.results = results
